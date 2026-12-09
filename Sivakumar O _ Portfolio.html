@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sivakumar O | Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website of Sivakumar O, an MCA student from Madurai. Shows skills in PHP, MySQL and JavaScript, a Hostel Management System project, education and certifications. Colourful design with animated name and floating shapes. Also called a student developer resume site.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f3f0ff; --surface:#ffffff; --ink:#1b1740; --muted:#5b5780;
+  --coral:#ff5a5f; --sun:#ffc93c; --mint:#2ec4b6; --blue:#3a86ff;
+  --line:#1b1740;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg:#15122b;--surface:#221d45;--ink:#f3f0ff;--muted:#b4afd9;--line:#f3f0ff;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#15122b;--surface:#221d45;--ink:#f3f0ff;--muted:#b4afd9;--line:#f3f0ff;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Nunito',system-ui,sans-serif;font-size:17px;line-height:1.65}
+h1,h2,h3{font-family:'Bricolage Grotesque','Trebuchet MS',sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:980px;margin:0 auto;padding:0 22px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:12px;padding-bottom:12px}
+.logo{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:1.25rem;text-decoration:none}
+.logo b{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--coral);margin-right:6px}
+.links{display:flex;gap:16px;align-items:center;overflow-x:auto}
+.links a{text-decoration:none;font-weight:700;font-size:.95rem;white-space:nowrap;padding:2px 0;border-bottom:3px solid transparent}
+.links a:hover{border-color:var(--sun)}
+#theme{border:2px solid var(--line);background:var(--surface);color:var(--ink);border-radius:50%;width:36px;height:36px;cursor:pointer;font-size:16px;flex:none}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:2px solid var(--line)}
+#bg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero .wrap{position:relative;padding-top:72px;padding-bottom:84px}
+.hi{font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.2rem;margin:0 0 8px}
+.hi span{display:inline-block;background:var(--sun);color:#1b1740;padding:2px 12px;border-radius:999px;transform:rotate(-2deg)}
+h1{font-size:clamp(3rem,13vw,7.5rem);font-weight:800;letter-spacing:-.03em;margin:10px 0 18px}
+h1 .ch{display:inline-block;cursor:pointer;opacity:0;transform:translateY(-60px) rotate(-12deg);animation:drop .7s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:calc(var(--i)*70ms)}
+h1 .ch.sp{width:.25em}
+h1 .ch.hop{animation:hop .45s ease}
+@keyframes drop{to{opacity:1;transform:none}}
+@keyframes hop{40%{transform:translateY(-.25em) rotate(6deg)}}
+.role{font-size:1.25rem;max-width:34ch;margin:0 0 26px;font-weight:600}
+#typed{border-right:3px solid var(--coral);padding-right:3px}
+.btns{display:flex;flex-wrap:wrap;gap:14px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;padding:11px 22px;border:2px solid var(--line);border-radius:12px;background:var(--surface);box-shadow:4px 4px 0 var(--line);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--line)}
+.btn.main{background:var(--coral);color:#fff}
+.hint{font-size:.85rem;color:var(--muted);margin-top:22px}
+
+/* sections */
+section{padding:72px 0;border-bottom:2px solid var(--line)}
+h2{font-size:clamp(2rem,5vw,3rem);margin-bottom:26px}
+h2 u{text-decoration:none;background:linear-gradient(transparent 60%,var(--sun) 60%)}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:34px;align-items:start}
+.about p{margin:0 0 14px}
+.facts{background:var(--surface);border:2px solid var(--line);border-radius:18px;padding:20px 22px;box-shadow:6px 6px 0 var(--mint)}
+.facts div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1.5px dashed var(--muted)}
+.facts div:last-child{border:0}
+.facts span{color:var(--muted)}
+.facts b{text-align:right}
+
+.skillgroup{margin-bottom:22px}
+.skillgroup h3{font-size:1.1rem;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{border:2px solid var(--line);border-radius:999px;padding:5px 16px;font-weight:700;background:var(--c);color:#1b1740;cursor:default;transition:transform .2s}
+.chip:hover{transform:rotate(var(--r)) scale(1.08)}
+.chip.learn{background:transparent;color:var(--ink);border-style:dashed}
+
+/* project */
+.proj{display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:center}
+.mock{border:2px solid var(--line);border-radius:14px;background:var(--surface);box-shadow:8px 8px 0 var(--blue);overflow:hidden;transform:rotate(-1.5deg);transition:transform .3s}
+.mock:hover{transform:rotate(0)}
+.bar{display:flex;gap:6px;padding:9px 12px;border-bottom:2px solid var(--line);background:var(--sun)}
+.bar i{width:11px;height:11px;border-radius:50%;border:2px solid #1b1740;background:#fff}
+.mbody{padding:16px;display:grid;grid-template-columns:70px 1fr;gap:12px;min-height:190px}
+.side{display:grid;gap:8px;align-content:start}
+.side i{height:14px;border-radius:5px;background:var(--mint)}
+.side i:nth-child(2){background:var(--coral)} .side i:nth-child(3){background:var(--blue)}
+.main2{display:grid;gap:10px;align-content:start}
+.row{height:22px;border-radius:6px;background:var(--bg);border:1.5px solid var(--line);position:relative;overflow:hidden}
+.row::after{content:"";position:absolute;inset:0;width:var(--w);background:var(--c);opacity:.85;animation:fill 2.6s ease-in-out infinite alternate}
+@keyframes fill{from{transform:scaleX(.55);transform-origin:left}to{transform:scaleX(1);transform-origin:left}}
+.pay{margin-top:4px;justify-self:start;background:var(--coral);color:#fff;font-weight:700;font-size:.8rem;padding:4px 14px;border-radius:8px;border:2px solid var(--line)}
+.proj h3{font-size:1.8rem;margin-bottom:6px}
+.tag{display:inline-block;font-weight:700;font-size:.85rem;color:var(--muted);margin-bottom:10px}
+.proj ul{padding-left:20px;margin:0 0 22px}
+.proj li{margin-bottom:6px}
+
+/* education */
+.tl{position:relative;margin:0;padding:0 0 0 30px;list-style:none}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:3px;background:var(--line)}
+.tl li{position:relative;background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:18px}
+.tl li::before{content:"";position:absolute;left:-30px;top:22px;width:17px;height:17px;border-radius:50%;border:3px solid var(--line);background:var(--c)}
+.tl h3{font-size:1.2rem}
+.tl small{color:var(--muted);font-weight:700}
+.tl p{margin:6px 0 0}
+
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.cert{background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:14px 18px;border-left:10px solid var(--c)}
+.cert b{display:block;font-family:'Bricolage Grotesque',sans-serif;font-size:1.05rem;line-height:1.25}
+.cert span{color:var(--muted);font-size:.92rem}
+
+.contact{text-align:left}
+.contact p{max-width:46ch;margin:0 0 22px}
+.cl{display:grid;gap:12px;max-width:430px}
+.cl a{display:flex;justify-content:space-between;gap:14px;text-decoration:none;font-weight:700;border:2px solid var(--line);border-radius:12px;padding:12px 18px;background:var(--surface);box-shadow:4px 4px 0 var(--line);transition:transform .15s,box-shadow .15s;overflow-wrap:anywhere}
+.cl a:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--c)}
+.cl a span{color:var(--muted);font-weight:600}
+footer{padding:26px 0;text-align:center;color:var(--muted);font-size:.9rem}
+
+@media (max-width:760px){
+  .about,.proj{grid-template-columns:1fr}
+  .hero .wrap{padding-top:48px;padding-bottom:60px}
+  section{padding:54px 0}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><b></b>Siva</a>
+    <div class="links">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#project">Project</a><a href="#education">Education</a><a href="#contact">Contact</a>
+      <button id="theme" type="button" aria-label="Switch light or dark mode">◐</button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <p class="hi"><span>Hello, I’m</span></p>
+    <h1 id="name" aria-label="Sivakumar O">Sivakumar O</h1>
+    <p class="role">MCA student from Madurai who builds <span id="typed"></span></p>
+    <div class="btns">
+      <a class="btn main" href="#project">See my project</a>
+      <a class="btn" href="#contact">Contact me</a>
+    </div>
+    <p class="hint">Tip: click the letters of my name.</p>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <h2>About <u>me</u></h2>
+      <p>I’m an MCA student with a Bachelor of Computer Applications background. I learn by building, and my main academic project so far is a Hostel Management System.</p>
+      <p>I’m familiar with PHP, MySQL, JavaScript, HTML, CSS, Bootstrap and Razorpay payment integration.</p>
+      <p>I’m looking for an entry-level software development role where I can apply what I know, work on real projects and keep learning.</p>
+    </div>
+    <div class="facts">
+      <div><span>Based in</span><b>Sellur, Madurai</b></div>
+      <div><span>Studying</span><b>MCA, Madurai Kamaraj University</b></div>
+      <div><span>Looking for</span><b>Entry-level software role</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>What I <u>work with</u></h2>
+    <div class="skillgroup"><h3>Programming and web</h3>
+      <div class="chips" data-c="coral,sun,mint,blue,coral"><span class="chip">PHP</span><span class="chip">JavaScript</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Bootstrap</span></div></div>
+    <div class="skillgroup"><h3>Database</h3>
+      <div class="chips" data-c="mint"><span class="chip">MySQL</span></div></div>
+    <div class="skillgroup"><h3>Payment integration</h3>
+      <div class="chips" data-c="blue"><span class="chip">Razorpay</span></div></div>
+    <div class="skillgroup"><h3>Still learning</h3>
+      <div class="chips"><span class="chip learn">Java</span><span class="chip learn">Python</span><span class="chip learn">MongoDB</span><span class="chip learn">Git</span><span class="chip learn">GitHub</span></div></div>
+  </div>
+</section>
+
+<section id="project">
+  <div class="wrap">
+    <h2>My <u>project</u></h2>
+    <div class="proj">
+      <div class="mock" aria-hidden="true">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="mbody">
+          <div class="side"><i></i><i></i><i></i><i></i></div>
+          <div class="main2">
+            <div class="row" style="--w:90%;--c:var(--mint)"></div>
+            <div class="row" style="--w:70%;--c:var(--sun)"></div>
+            <div class="row" style="--w:80%;--c:var(--blue)"></div>
+            <div class="pay">Pay with Razorpay</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h3>Hostel Management System</h3>
+        <span class="tag">Academic project</span>
+        <ul>
+          <li>Built for two kinds of users: administrators and hostellers.</li>
+          <li>PHP and MySQL handle the application logic and data.</li>
+          <li>JavaScript, HTML, CSS and Bootstrap make up the user interface.</li>
+          <li>Razorpay is integrated for online payments.</li>
+        </ul>
+        <a class="btn main" href="https://github.com/Sivakumar8220/Frontend-Projects-/blob/main/hostel" target="_blank" rel="noopener">View code on GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>My <u>education</u></h2>
+    <ol class="tl">
+      <li style="--c:var(--coral)">
+        <h3>Master of Computer Applications (MCA)</h3>
+        <small>2025 to present</small>
+        <p>Madurai Kamaraj University<br>Semester I CGPA: 6.735 &nbsp;|&nbsp; Semester II CGPA: 6.5181</p>
+      </li>
+      <li style="--c:var(--sun)">
+        <h3>Bachelor of Computer Applications (BCA)</h3>
+        <small>2022 to 2025</small>
+        <p>College of Applied Science and Professional Studies, Veer Narmad South Gujarat University<br>CGPA: 7.2 / 10</p>
+      </li>
+    </ol>
+
+    <h2 style="margin-top:56px">Certificates and <u>training</u></h2>
+    <div class="certs">
+      <div class="cert" style="--c:var(--coral)"><b>Fundamentals of Cybersecurity Principles to AI-Powered Threat Detection in an IoT Environment</b><span>Madurai Kamaraj University (RUSA 2.0)</span></div>
+      <div class="cert" style="--c:var(--sun)"><b>AI for Business Professionals</b><span>HP LIFE</span></div>
+      <div class="cert" style="--c:var(--mint)"><b>PHP for Beginners: Learn PHP, MySQL and Login Systems</b><span>Cursa</span></div>
+      <div class="cert" style="--c:var(--blue)"><b>Build a Full-Stack Web App</b><span>Cursa</span></div>
+      <div class="cert" style="--c:var(--coral)"><b>Android for Beginners</b><span>Cursa</span></div>
+      <div class="cert" style="--c:var(--sun)"><b>Figma Masterclass for Beginners</b><span>Cursa</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="contact" style="border-bottom:0">
+  <div class="wrap contact">
+    <h2>Let’s <u>talk</u></h2>
+    <p>I’m open to entry-level software development roles and internships. Send me a message and I’ll reply as soon as I can.</p>
+    <div class="cl">
+      <a href="mailto:sivas982139@gmail.com" style="--c:var(--coral)">Email <span>sivas982139@gmail.com</span></a>
+      <a href="tel:+917016726499" style="--c:var(--sun)">Phone <span>+91 7016726499</span></a>
+      <a href="https://linkedin.com/in/sivakumar-o-9a9687441" target="_blank" rel="noopener" style="--c:var(--blue)">LinkedIn <span>sivakumar-o</span></a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Sivakumar O. Sellur, Madurai.</footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var colors = ['#ff5a5f','#ffc93c','#2ec4b6','#3a86ff'];
+
+  /* chip colours and tilt */
+  var map = {coral:'#ff5a5f',sun:'#ffc93c',mint:'#2ec4b6',blue:'#3a86ff'};
+  document.querySelectorAll('.chips').forEach(function(g){
+    var list = (g.getAttribute('data-c')||'').split(',');
+    g.querySelectorAll('.chip:not(.learn)').forEach(function(c,i){
+      c.style.setProperty('--c', map[list[i % list.length]]);
+    });
+    g.querySelectorAll('.chip').forEach(function(c){
+      c.style.setProperty('--r', (Math.random()*8-4).toFixed(1)+'deg');
+    });
+  });
+
+  /* name: split into letters */
+  var h1 = document.getElementById('name');
+  var text = h1.textContent;
+  h1.textContent = '';
+  var chars = [];
+  text.split('').forEach(function(ch,i){
+    var s = document.createElement('span');
+    s.className = 'ch' + (ch === ' ' ? ' sp' : '');
+    s.setAttribute('aria-hidden','true');
+    s.style.setProperty('--i', i);
+    s.style.color = colors[i % colors.length];
+    s.textContent = ch === ' ' ? '\u00a0' : ch;
+    h1.appendChild(s);
+    chars.push(s);
+  });
+  chars.forEach(function(s){
+    s.addEventListener('click', function(e){
+      s.classList.remove('hop'); void s.offsetWidth; s.classList.add('hop');
+      burst(e.clientX, e.clientY);
+    });
+  });
+
+  /* typing line */
+  var words = ['websites with PHP and MySQL.','payment flows with Razorpay.','clean pages with HTML and CSS.','things I’m still learning to do better.'];
+  var el = document.getElementById('typed'), w = 0, c = 0, del = false;
+  function type(){
+    var cur = words[w];
+    if(reduce){ el.textContent = words[0]; return; }
+    el.textContent = cur.slice(0, c);
+    if(!del && c < cur.length){ c++; setTimeout(type, 60); }
+    else if(!del){ del = true; setTimeout(type, 1500); }
+    else if(c > 0){ c--; setTimeout(type, 30); }
+    else { del = false; w = (w+1) % words.length; setTimeout(type, 300); }
+  }
+  setTimeout(type, 1100);
+
+  /* floating shapes canvas */
+  var cv = document.getElementById('bg'), ctx = cv.getContext('2d');
+  var W, H, shapes = [], mouse = {x:-999, y:-999}, bursts = [];
+  function size(){
+    var r = cv.parentNode.getBoundingClientRect();
+    W = cv.width = r.width; H = cv.height = r.height;
+  }
+  size(); window.addEventListener('resize', size);
+  for(var i=0;i<16;i++){
+    shapes.push({x:Math.random()*1200, y:Math.random()*700, r:14+Math.random()*30,
+      vx:(Math.random()-.5)*.5, vy:(Math.random()-.5)*.5, k:i%3, c:colors[i%4], a:Math.random()*6});
+  }
+  cv.parentNode.addEventListener('mousemove', function(e){
+    var r = cv.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top;
+  });
+  function burst(px, py){
+    var r = cv.getBoundingClientRect();
+    for(var i=0;i<18;i++){
+      var a = Math.random()*Math.PI*2, s = 2+Math.random()*4;
+      bursts.push({x:px-r.left, y:py-r.top, vx:Math.cos(a)*s, vy:Math.sin(a)*s-2, life:1, c:colors[i%4], r:4+Math.random()*5});
+    }
+  }
+  function draw(){
+    ctx.clearRect(0,0,W,H);
+    ctx.globalAlpha = .55;
+    shapes.forEach(function(s){
+      var dx = s.x - mouse.x, dy = s.y - mouse.y, d = Math.sqrt(dx*dx+dy*dy);
+      if(d < 140 && d > 0){ s.vx += dx/d*.12; s.vy += dy/d*.12; }
+      s.vx *= .985; s.vy *= .985;
+      s.x += s.vx + Math.sin(s.a)*.15; s.y += s.vy; s.a += .01;
+      if(s.x < -50) s.x = W+50; if(s.x > W+50) s.x = -50;
+      if(s.y < -50) s.y = H+50; if(s.y > H+50) s.y = -50;
+      ctx.fillStyle = s.c; ctx.strokeStyle = s.c; ctx.lineWidth = 4;
+      ctx.save(); ctx.translate(s.x, s.y); ctx.rotate(s.a);
+      if(s.k === 0){ ctx.beginPath(); ctx.arc(0,0,s.r,0,6.3); ctx.fill(); }
+      else if(s.k === 1){ ctx.strokeRect(-s.r,-s.r,s.r*2,s.r*2); }
+      else { ctx.beginPath(); ctx.moveTo(0,-s.r); ctx.lineTo(s.r,s.r); ctx.lineTo(-s.r,s.r); ctx.closePath(); ctx.fill(); }
+      ctx.restore();
+    });
+    ctx.globalAlpha = 1;
+    bursts = bursts.filter(function(b){ return b.life > 0; });
+    bursts.forEach(function(b){
+      b.x += b.vx; b.y += b.vy; b.vy += .15; b.life -= .02;
+      ctx.globalAlpha = Math.max(b.life,0); ctx.fillStyle = b.c;
+      ctx.beginPath(); ctx.arc(b.x,b.y,b.r,0,6.3); ctx.fill();
+    });
+    ctx.globalAlpha = 1;
+    if(!reduce) requestAnimationFrame(draw);
+  }
+  draw();
+
+  /* theme button */
+  var root = document.documentElement;
+  document.getElementById('theme').addEventListener('click', function(){
+    var dark = root.getAttribute('data-theme') === 'dark' ||
+      (!root.getAttribute('data-theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    root.setAttribute('data-theme', dark ? 'light' : 'dark');
+  });
+})();
+</script>
+</body>
+</html>
